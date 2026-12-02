@@ -3,8 +3,11 @@
   <head>{% include head.html %}</head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {% include masthead.html %}
-    {{ content }}
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <div class="frame">
+      {% include masthead.html %}
+      {{ content }}
+    </div>
     <footer class="site-footer">{% include footer.html %}</footer>
   </body>
 </html>
