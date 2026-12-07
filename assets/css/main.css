@@ -78,7 +78,7 @@ li { margin-bottom: 5px; }
 .cert-list li { margin: 0; }
 .cert-list a { display: block; padding: 3px; border-radius: 3px; text-decoration: none; }
 .cert-list a:focus-visible { outline-offset: 0; }
-.cert-list img { display: block; width: auto; height: 60px; transition: transform 0.15s; }
+.cert-list img { display: block; width: auto; height: 84px; transition: transform 0.15s; }
 .cert-list a:hover img { transform: scale(1.08); }
 .record-meta, .record-date, .section-link, .resource-links { color: var(--muted); font-size: 14px; }
 .record-meta { margin: 0 0 4px; font-style: italic; }
@@ -217,7 +217,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
   .author__links li { margin: 0; }
   .hero__stage { height: 290px; }
   .experience-list.facts > div { grid-template-columns: 96px minmax(0, 1fr); }
-  .cert-list img { height: 52px; }
+  .cert-list img { height: 68px; }
   .hero__reply { font-size: 24px; }
   .lens { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }

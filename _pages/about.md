@@ -12,7 +12,7 @@ I’m an Associate Solutions Architect at [Amazon Web Services](https://aws.amaz
 <dl class="experience-list facts">
   <div><dt>Research</dt><dd>Formosan languages of Taiwan, with Dr. Emily Prud’hommeaux at the <a href="https://ai4commsci.github.io/">AI4 Communication Sciences Lab</a></dd></div>
   <div><dt>Education</dt><dd><a href="https://www.bc.edu/">Boston College</a>, 2026, <em>cum laude</em>. B.A. Computer Science, B.S. Management</dd></div>
-  <div><dt>Certified</dt><dd><ul class="cert-list">{% for cert in site.data.certs %}<li><a href="{{ cert.url }}" title="{{ cert.name }} on Credly"><img src="{{ '/images/certs/' | append: cert.image | relative_url }}" alt="{{ cert.name }}" loading="lazy"></a></li>{% endfor %}</ul></dd></div>
+  <div><dt>Certified</dt><dd><ul class="cert-list">{% for cert in site.data.certs %}<li><a href="{{ cert.url }}" title="{{ cert.name }} on Credly"><img src="{{ '/images/certs/' | append: cert.image | relative_url }}" alt="{{ cert.name }}" width="506" height="584"></a></li>{% endfor %}</ul></dd></div>
   <div><dt>Previously</dt><dd><a href="https://pushkin-consortium.github.io/pushkin/4.2/">Pushkin Project</a>, Data Structures teaching, president of the <a href="https://bccss.dev/">Computer Science Society</a></dd></div>
 </dl>
 

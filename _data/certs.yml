@@ -1,15 +1,18 @@
 - name: AWS Certified Solutions Architect – Associate
   image: solutions-architect-associate.png
-  url: https://www.credly.com/users/hunter-scheppat/badges
+  url: https://www.credly.com/badges/1987ea80-8758-4fba-bb6a-ecead0168ca7/public
 - name: AWS Certified Developer – Associate
   image: developer-associate.png
-  url: https://www.credly.com/users/hunter-scheppat/badges
+  url: https://www.credly.com/badges/030b5733-a34e-4323-9f7f-742984a5f472/public
 - name: AWS Certified CloudOps Engineer – Associate
   image: cloudops-engineer-associate.png
-  url: https://www.credly.com/users/hunter-scheppat/badges
+  url: https://www.credly.com/badges/cc28ef7d-bee2-4ad8-b57e-fede2e0a472a/public
 - name: AWS Certified AI Practitioner
   image: ai-practitioner.png
-  url: https://www.credly.com/users/hunter-scheppat/badges
+  url: https://www.credly.com/badges/7cd3841a-6b4a-4af8-b784-ecf393bf5c75/public
+- name: AWS Certified AI Business Strategist
+  image: ai-business-strategist.png
+  url: https://www.credly.com/badges/2fa8e75d-5e48-4998-a499-7ddb989bb7bf/public
 - name: AWS Certified Cloud Practitioner
   image: cloud-practitioner.png
-  url: https://www.credly.com/users/hunter-scheppat/badges
+  url: https://www.credly.com/badges/b62ad75b-8714-4b3d-ad22-fb3cfaaf41c0/public
