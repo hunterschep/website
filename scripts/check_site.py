@@ -75,6 +75,6 @@ def check_site(root, site_url):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=Path("_site"))
-    parser.add_argument("--site-url", default="https://hunterschep.github.io/website/")
+    parser.add_argument("--site-url", default="https://hunterscheppat.com/")
     args = parser.parse_args()
     check_site(args.directory, args.site_url)

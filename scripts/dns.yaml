@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Points hunterscheppat.com and www at GitHub Pages
+
+Parameters:
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+  Domain:
+    Type: String
+    Default: hunterscheppat.com
+  PagesHost:
+    Type: String
+    Default: hunterschep.github.io
+
+Resources:
+  RootIpv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref Domain
+      Type: A
+      TTL: "300"
+      ResourceRecords: [185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153]
+  RootIpv6:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref Domain
+      Type: AAAA
+      TTL: "300"
+      ResourceRecords: ["2606:50c0:8000::153", "2606:50c0:8001::153", "2606:50c0:8002::153", "2606:50c0:8003::153"]
+  Www:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub "www.${Domain}"
+      Type: CNAME
+      TTL: "300"
+      ResourceRecords: [!Ref PagesHost]
