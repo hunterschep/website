@@ -1,104 +1,25 @@
-/* The page background is the sky: colors are sampled from the photos, and it changes between chapters. */
-@font-face {
-  font-family: "Mona Sans";
-  src: url("../fonts/mona-sans.woff2") format("woff2");
-  font-weight: 300 700;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
+/* Loaded after main.css on /photography/. */
+#main.gallery { display: block; }
+.gallery h1 { margin-bottom: 6px; }
 
-:root {
-  --night: #0b141d;
-  --dawn: #192533;
-  --day: #dfe6f1;
-  --dusk: #3a1f33;
-  --blue: #1f2348;
-  --black: #101011;
-  --light: #eef2f7;
-  --dark: #17232f;
-  --sun: #ffc27a;
-  --edge: clamp(16px, 4vw, 64px);
-  --gap: clamp(12px, 1.6vw, 26px);
-}
+/* Widths follow aspect ratios, so photos in a row share a height. */
+.photo-row { display: flex; gap: 14px; max-width: calc(88vh * var(--sum)); margin: 0 auto 20px; }
+.photo-row figure { flex: var(--ratio) 1 0; min-width: 0; margin: 0; }
+.photo-row a { display: block; cursor: zoom-in; }
+/* A thin white border, like an old print. */
+.photo-row img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; padding: 6px; border: 1px solid var(--rule); background: var(--paper); transition: border-color .15s; }
+.photo-row a:hover img { border-color: var(--maroon); }
+.photo-row figcaption { margin-top: 5px; color: var(--muted); font-size: 13px; font-style: italic; }
 
-* { box-sizing: border-box; }
-html { background: var(--night); scroll-behavior: smooth; }
-body { margin: 0; color: var(--light); font: 400 1rem/1.5 "Mona Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-h1, h2 { margin: 0; font-stretch: 125%; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
-.skip-link { position: absolute; z-index: 5; top: 8px; left: 8px; padding: 8px 12px; color: var(--dark); background: #fff; }
-.skip-link:not(:focus) { clip-path: inset(50%); }
-.photo { display: block; cursor: zoom-in; }
-.photo img { display: block; width: 100%; height: auto; }
-.photo:focus-visible { outline-offset: -3px; }
-
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; }
-.hero .photo, .hero img { height: 100%; }
-.hero img { object-fit: cover; object-position: 43% 40%; animation: expose 2.6s cubic-bezier(.3, 0, .2, 1) both; }
-.hero::after { position: absolute; inset: 0; background: linear-gradient(#0b141d99, transparent 55%, transparent 80%, var(--night)); content: ""; pointer-events: none; }
-.hero__text { position: absolute; z-index: 1; top: clamp(20px, 4vh, 44px); left: var(--edge); right: var(--edge); pointer-events: none; }
-.hero__text a { pointer-events: auto; }
-.hero__home { display: inline-block; padding: 4px 0; text-decoration: none; font-weight: 600; }
-.hero__home:hover { text-decoration: underline; }
-.hero h1 { margin: clamp(20px, 5vh, 56px) 0 16px; font-size: clamp(2.6rem, 8.4vw, 8.5rem); }
-.hero p { max-width: 36ch; margin: 0; font-size: clamp(1rem, 1.35vw, 1.25rem); }
-/* Like a long exposure building up. */
-@keyframes expose { from { filter: brightness(.12); } }
-
-/* Each chapter opens with the sky changing from the previous one. */
-.chapter { --sky: 0px; padding: calc(var(--sky) + clamp(56px, 9vh, 110px)) 0 clamp(40px, 8vh, 96px); }
-.chapter h2 { scroll-margin-top: 5vh; margin: 0 var(--edge) clamp(28px, 5vh, 56px); font-size: clamp(2.4rem, 6.4vw, 6.4rem); }
-.chapter--night { background: var(--night); }
-.chapter--first-light { background: linear-gradient(var(--night), var(--dawn) 50vh); }
-.chapter--day { --sky: 95vh; color: var(--dark); background: linear-gradient(in oklab, var(--dawn), #3a4c60 20vh, #71828f 38vh, #d4b198 58vh, #f0d9c6 72vh, var(--day) 95vh); }
-.chapter--last-light { --sky: 95vh; background: linear-gradient(in oklab, var(--day), #f3d3b4 18vh, #ee9f6a 38vh, #ba6078 58vh, #6d3657 76vh, var(--dusk) 95vh); }
-.chapter--blue-hour { --sky: 35vh; background: linear-gradient(in oklab, var(--dusk), #43356a 20vh, var(--blue) 50vh); }
-.chapter--night-again { --sky: 30vh; background: linear-gradient(in oklab, var(--blue), var(--night) 45vh); }
-
-/* Rows are justified: widths follow aspect ratios, so photos share a height and nothing is cropped. */
-.row { display: flex; gap: var(--gap); width: calc(100% - 2 * var(--edge)); max-width: calc(84vh * var(--sum)); margin: 0 auto clamp(36px, 7vh, 84px); }
-.row:last-child { margin-bottom: 0; }
-.row figure { flex: var(--ratio) 1 0; min-width: 0; margin: 0; }
-figcaption { padding-top: 10px; font-size: .9rem; }
-.row--full { width: 100%; max-width: none; }
-.row--full img { max-height: 100vh; object-fit: cover; }
-.row--full figcaption { padding-inline: var(--edge); }
-
-.finale { position: relative; background: var(--black); }
-.finale::before { position: absolute; z-index: 1; inset: 0 0 auto; height: 22vh; background: linear-gradient(var(--night), transparent); content: ""; pointer-events: none; }
-.finale__text { position: absolute; bottom: 128px; left: var(--edge); right: var(--edge); text-align: center; pointer-events: none; }
-.finale__text p { margin: 0 0 6px; }
-.finale__text a { pointer-events: auto; }
-
-/* Navigation: the sun's height through the day, with the horizon as a line. */
-.sun { position: fixed; z-index: 3; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; width: 312px; height: 72px; padding: 8px 16px; transform: translateX(-50%); border-radius: 36px; color: var(--light); background: #0b141de8; }
-.sun svg { display: block; width: 280px; height: 56px; overflow: visible; }
-.sun line { stroke: #eef2f74d; }
-.sun path { fill: none; stroke: #eef2f7b0; stroke-width: 1.5; }
-.sun circle { fill: var(--night); stroke: var(--light); stroke-width: 2; }
-.sun.is-up circle { fill: var(--sun); stroke: var(--sun); }
-.sun ol { margin: 0; padding: 0; list-style: none; }
-.sun li a { position: absolute; top: 0; width: 26px; height: 100%; transform: translateX(-50%); }
-.sun li span { position: absolute; bottom: calc(100% + 4px); left: 50%; padding: 3px 9px; transform: translateX(-50%); border-radius: 4px; color: var(--light); background: var(--night); font-size: .85rem; white-space: nowrap; opacity: 0; transition: opacity .15s; }
-.sun a:hover span, .sun a:focus-visible span { opacity: 1; }
-
-.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 12px; border: 0; color: var(--light); background: #05090d; }
-.viewer[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto auto auto; align-items: center; gap: 10px; }
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 14px; border: 0; color: var(--ink); background: var(--page); }
+.viewer[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto auto auto; align-items: center; gap: 12px 6px; }
 .viewer img { grid-column: 1 / -1; width: 100%; height: 100%; object-fit: contain; }
-.viewer p { margin: 0; font-size: .95rem; }
-.viewer button { min-height: 44px; padding: 0 14px; border: 1px solid #eef2f766; border-radius: 4px; color: inherit; background: none; font: inherit; cursor: pointer; }
-.viewer button:hover { color: var(--dark); background: var(--light); }
+.viewer p { margin: 0; font-size: 14px; font-style: italic; }
+.viewer .button { min-height: 40px; }
 
-@media (max-width: 700px) {
-  .row { flex-direction: column; gap: 32px; width: 100%; max-width: none; }
-  .row figure { flex: none; }
-  figcaption { padding-inline: var(--edge); }
-  .finale__text { position: static; padding: 28px var(--edge) 112px; }
-  .viewer p { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .photo-row { flex-direction: column; max-width: none; }
+  .photo-row figure { flex: none; }
   .viewer[open] { grid-template: minmax(0, 1fr) auto auto / 1fr 1fr 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .hero img { animation: none; }
+  .viewer p { grid-column: 1 / -1; }
 }

@@ -19,36 +19,30 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "images" / "photography"
 WIDTHS = [640, 1200, 2000]
-WIDE_WIDTH = 2880  # Extra size for photos that span the whole window.
 
 
-def resize(photo, path, widths):
+def resize(photo, path):
     image = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     image = image.crop((photo.get("trim_left", 0), 0, image.width, image.height))
-    for width in widths:
+    for width in WIDTHS:
         height = round(image.height * width / image.width)
         image.resize((width, height), Image.Resampling.LANCZOS).save(
             OUTPUT / f"{photo['slug']}-{width}.webp", quality=80, method=6
         )
     return {
-        "width": widths[-1],
+        "width": WIDTHS[-1],
         "height": height,
         "ratio": round(image.width / image.height, 4),
-        "widths": widths,
-        "color": "#%02x%02x%02x" % image.resize((1, 1), Image.Resampling.BOX).getpixel((0, 0)),
+        "widths": WIDTHS,
     }
 
 
 def main(originals):
     data = yaml.safe_load((ROOT / "_data" / "photography.yml").read_text())
-    photos = [data["hero"], data["finale"]]
-    photos += [photo for chapter in data["chapters"] for row in chapter["rows"] for photo in row]
+    photos = [photo for chapter in data for row in chapter["rows"] for photo in row]
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(4) as pool:
-        jobs = {}
-        for i, photo in enumerate(photos):
-            widths = WIDTHS + [WIDE_WIDTH] if i < 2 or photo.get("full") else WIDTHS
-            jobs[photo["slug"]] = pool.submit(resize, photo, originals / photo["source"], widths)
+        jobs = {photo["slug"]: pool.submit(resize, photo, originals / photo["source"]) for photo in photos}
         sizes = {slug: job.result() for slug, job in jobs.items()}
     (ROOT / "_data" / "photo_sizes.json").write_text(json.dumps(sizes, indent=1) + "\n")
 

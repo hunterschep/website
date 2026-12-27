@@ -22,7 +22,7 @@ Open `http://localhost:4000/`.
 - `_data/inference.json`: the recorded model run behind the home page animation and `/inference/`. Regenerate it with `uv run scripts/trace_inference.py`.
 - `_data/photography.yml`: photos, captions, and order for `/photography/`. After adding a photo, run `uv run scripts/build_photos.py <folder of originals>`.
 - `_config.yml`: profile and site settings.
-- `assets/css/main.css`: site styling. `assets/css/photography.css` styles the photography page on its own.
+- `assets/css/main.css`: site styling. `assets/css/photography.css` adds the photo rows and viewer.
 
 Copy a similar record to add content. Publications sort by descending `order`; projects sort ascending. `featured: true` includes a record on Home.
 
