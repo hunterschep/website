@@ -1,0 +1,67 @@
+{% assign gallery = site.data.photography %}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}">
+  <head>{% include head.html %}</head>
+  <body>
+    <a class="skip-link" href="#main">Skip to photos</a>
+    <header class="hero">
+      {% include photo.html photo=gallery.hero sizes="max(100vw, 150vh)" eager=true %}
+      <div class="hero__text">
+        <a class="hero__home" href="{{ '/' | relative_url }}">{{ site.name }}</a>
+        <h1>Night to night</h1>
+        <p>Landscapes and night skies I photographed from 2020 to 2022, arranged by the light.</p>
+      </div>
+    </header>
+
+    <nav class="sun" aria-label="Time of day">
+      <svg viewBox="0 0 280 56" aria-hidden="true">
+        <line x1="0" y1="28" x2="280" y2="28"/>
+        <path d=""/>
+        <circle r="5"/>
+      </svg>
+      <ol>
+        {% for chapter in gallery.chapters %}<li><a href="#{{ chapter.id }}"><span>{{ chapter.title }}</span></a></li>{% endfor %}
+      </ol>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      {% for chapter in gallery.chapters %}
+      <section class="chapter chapter--{{ chapter.id }}" aria-labelledby="{{ chapter.id }}">
+        <h2 id="{{ chapter.id }}">{{ chapter.title }}</h2>
+        {% for row in chapter.rows %}
+        {% assign sum = 0 %}{% for photo in row %}{% assign sum = sum | plus: site.data.photo_sizes[photo.slug].ratio %}{% endfor %}
+        <div class="row{% if row[0].full %} row--full{% endif %}" style="--sum: {{ sum }}">
+          {% for photo in row %}
+          {% assign ratio = site.data.photo_sizes[photo.slug].ratio %}
+          {% assign share = ratio | times: 100 | divided_by: sum | round %}
+          {% assign tall = ratio | times: 84 | round %}
+          {% if photo.full %}{% assign sizes = '100vw' %}{% else %}{% capture sizes %}(max-width: 700px) 100vw, min({{ share }}vw, {{ tall }}vh){% endcapture %}{% endif %}
+          <figure style="--ratio: {{ ratio }}">
+            {% include photo.html photo=photo sizes=sizes %}
+            <figcaption>{{ photo.caption }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </main>
+
+    <footer class="finale">
+      {% include photo.html photo=gallery.finale sizes="100vw" %}
+      <div class="finale__text">
+        <p>{{ gallery.finale.caption }}</p>
+        <p>Photos © {{ site.name }}. <a href="{{ '/' | relative_url }}">Back to the main site</a></p>
+      </div>
+    </footer>
+
+    <dialog class="viewer" aria-label="Photo viewer">
+      <img alt="">
+      <p aria-live="polite"></p>
+      <button type="button" data-step="-1">Previous</button>
+      <button type="button" data-step="1">Next</button>
+      <button type="button" data-close autofocus>Close</button>
+    </dialog>
+    <script src="{{ '/assets/js/photography.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  </body>
+</html>
