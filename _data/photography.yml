@@ -1,0 +1,145 @@
+# Photos on /photography/, in page order. Each row of a chapter sits side by side at equal height.
+# After adding a photo, run: uv run scripts/build_photos.py <folder of originals>
+hero:
+  slug: rainier-milky-way
+  source: sky10-Edit-1-min.jpg
+  alt: The Milky Way rising over a snow-covered Mount Rainier, with fog filling the valley behind dark firs.
+  caption: Mount Rainier above the fog
+
+chapters:
+  - id: night
+    title: Night
+    rows:
+      - - slug: under-the-milky-way
+          source: DSC00967-min.jpg
+          alt: A person with arms outstretched on a snowy hilltop, silhouetted against the Milky Way.
+          caption: Arms out under the Milky Way
+        - slug: shuksan-orion
+          source: stack-Edit-min.jpg
+          alt: Mount Shuksan in snow under a sky full of stars, with Orion at right and a lit tent below.
+          caption: Mount Shuksan, with Orion over a lit tent
+
+  - id: first-light
+    title: First light
+    rows:
+      - - slug: rainier-first-light
+          source: DSC01006-Pano-Edit-Edit-min.jpg
+          trim_left: 12  # Pixels. The panorama has a pale stitching line on this edge.
+          alt: Orange light on the summit of Mount Rainier while stars are still visible above a snowy ridge.
+          caption: The sun reaches Mount Rainier before the stars are gone
+          full: true
+      - - slug: forest-glow
+          source: yooo-1-min.png
+          alt: Tree trunks in silhouette against a warm glow in thick fog.
+          caption: Fog in the trees
+      - - slug: seattle-sunrise
+          source: DSC01147-Pano-Edit-1-min.jpg
+          alt: The Seattle skyline and Space Needle against an orange sunrise, with Mount Rainier at right.
+          caption: Seattle and Mount Rainier
+          full: true
+
+  - id: day
+    title: Day
+    rows:
+      - - slug: frozen-lake
+          source: DSC01103-1-min.jpg
+          alt: A frozen lake ringed by snowy firs, with one boulder capped in snow.
+          caption: Frozen lake
+      - - slug: foggy-forest
+          source: DSC01088-Edit-1-min.jpg
+          alt: Mossy trunks in fog above a forest floor of wet red leaves.
+          caption: Moss and wet leaves
+        - slug: snow-clearing
+          source: December-min.jpg
+          alt: Green shrubs showing through fresh snow, with sun breaking through cloud over a forested valley.
+          caption: Sun after snow
+        - slug: waterfall-log
+          source: mountains (1 of 1)-5-min.jpg
+          alt: A thin waterfall on orange rock with a mossy fallen log across it.
+          caption: Fallen log
+      - - slug: autumn-valley
+          source: DSC01017-Edit-Edit-min.jpg
+          alt: Orange autumn trees across a valley floor under low cloud.
+          caption: Autumn in the valley
+      - - slug: sea-stack
+          source: May-min.jpg
+          alt: A tall sea stack on a wet beach with a wave sliding past its base.
+          caption: Sea stack, Ruby Beach
+        - slug: ruby-beach
+          source: June-min.jpg
+          alt: Rocks in smooth, long-exposure water with a tree-topped island behind.
+          caption: Long exposure, Ruby Beach
+      - - slug: lake-logs
+          source: IMG_0823-min.jpg
+          alt: Driftwood logs in a still green lake between forested slopes.
+          caption: Logs in a mountain lake
+        - slug: mount-si-path
+          source: picture 3 path-min.jpg
+          alt: A narrow dirt path through tall grass toward Mount Si.
+          caption: Path to Mount Si
+
+  - id: last-light
+    title: Last light
+    rows:
+      - - slug: snoqualmie-falls
+          source: yooo-min.jpg
+          alt: Snoqualmie Falls at sunset with golden light over the trees.
+          caption: Snoqualmie Falls
+      - - slug: balsamroot
+          source: DSC01517.jpg
+          alt: Yellow wildflowers under a bare shrub with the sun flaring through its branches.
+          caption: Wildflowers in the sagebrush
+        - slug: ridge-day
+          source: milk-1-3-min.jpg
+          alt: Low sun on a rocky outcrop above a dark forested valley, with Mount Rainier in the distance.
+          caption: Mount Rainier from the ridge
+      - - slug: seattle-fire
+          source: IMG_3810-2-min.jpg
+          alt: The Seattle skyline in silhouette beneath red and orange storm clouds.
+          caption: Seattle
+        - slug: lake-stone
+          source: August-min.jpg
+          alt: A single rock in clear, shallow water at a lake's edge under a pink sky.
+          caption: Stone in the shallows
+        - slug: river-sunset
+          source: picture 1 fast moving clouds-min.jpg
+          alt: A wide river reflecting a copper sunset under fast-moving clouds.
+          caption: Fast clouds over the river
+      - - slug: baker-sunset
+          source: DSC02034-Pano-Edit-min.jpg
+          alt: Mount Baker in silhouette under a pink and orange sky, with blue snow in the foreground.
+          caption: Mount Baker
+
+  - id: blue-hour
+    title: Blue hour
+    rows:
+      - - slug: violet-river
+          source: DSC01024-Pano-2-Edit-Edit-1-min.jpg
+          alt: A rocky river below a sharp peak under a violet sky.
+          caption: River stones at dusk
+        - slug: moon-daisies
+          source: IMG_4099-min.jpg
+          alt: A crescent moon framed by tall firs above a meadow of daisies.
+          caption: Crescent moon and daisies
+        - slug: smith-tower
+          source: milk-3-2-min.jpg
+          alt: Smith Tower lit up at dusk above the streets of Pioneer Square, Seattle.
+          caption: Smith Tower, Seattle
+
+  - id: night-again
+    title: Night, again
+    rows:
+      - - slug: winter-camp
+          source: DSC02040-min.jpg
+          alt: A glowing yellow tent on snow beneath a starry sky and a line of peaks.
+          caption: Winter camp
+        - slug: lake-milky-way
+          source: March-min.jpg
+          alt: The Milky Way above a dark lake, with stars reflected in the water.
+          caption: Stars in the lake
+
+finale:
+  slug: rainier-galactic-core
+  source: try1edit-min.jpg
+  alt: The bright core of the Milky Way standing over Mount Rainier and a black ridge, with two bright planets at left.
+  caption: The Milky Way over Mount Rainier, with Jupiter and Saturn at left

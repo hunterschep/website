@@ -1,0 +1,314 @@
+{
+ "rainier-milky-way": {
+  "width": 2880,
+  "height": 1923,
+  "ratio": 1.4977,
+  "widths": [
+   640,
+   1200,
+   2000,
+   2880
+  ],
+  "color": "#444a50"
+ },
+ "rainier-galactic-core": {
+  "width": 2880,
+  "height": 2568,
+  "ratio": 1.1214,
+  "widths": [
+   640,
+   1200,
+   2000,
+   2880
+  ],
+  "color": "#3c3e3e"
+ },
+ "under-the-milky-way": {
+  "width": 2000,
+  "height": 2308,
+  "ratio": 0.8664,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#525354"
+ },
+ "shuksan-orion": {
+  "width": 2000,
+  "height": 2250,
+  "ratio": 0.8889,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#47494d"
+ },
+ "rainier-first-light": {
+  "width": 2880,
+  "height": 1641,
+  "ratio": 1.7548,
+  "widths": [
+   640,
+   1200,
+   2000,
+   2880
+  ],
+  "color": "#3b4650"
+ },
+ "forest-glow": {
+  "width": 2000,
+  "height": 1462,
+  "ratio": 1.3684,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#2c2520"
+ },
+ "seattle-sunrise": {
+  "width": 2880,
+  "height": 1496,
+  "ratio": 1.925,
+  "widths": [
+   640,
+   1200,
+   2000,
+   2880
+  ],
+  "color": "#726665"
+ },
+ "frozen-lake": {
+  "width": 2000,
+  "height": 1334,
+  "ratio": 1.4992,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#a2a2b5"
+ },
+ "foggy-forest": {
+  "width": 2000,
+  "height": 2471,
+  "ratio": 0.8094,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#5e5448"
+ },
+ "snow-clearing": {
+  "width": 2000,
+  "height": 2406,
+  "ratio": 0.8311,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#6e6d77"
+ },
+ "waterfall-log": {
+  "width": 2000,
+  "height": 1812,
+  "ratio": 1.104,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#504838"
+ },
+ "autumn-valley": {
+  "width": 2000,
+  "height": 1412,
+  "ratio": 1.4161,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#726a67"
+ },
+ "sea-stack": {
+  "width": 2000,
+  "height": 2777,
+  "ratio": 0.7202,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#777f8c"
+ },
+ "ruby-beach": {
+  "width": 2000,
+  "height": 2028,
+  "ratio": 0.9862,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#8d8278"
+ },
+ "lake-logs": {
+  "width": 2000,
+  "height": 1391,
+  "ratio": 1.4378,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#736751"
+ },
+ "mount-si-path": {
+  "width": 2000,
+  "height": 1600,
+  "ratio": 1.25,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#403e36"
+ },
+ "snoqualmie-falls": {
+  "width": 2000,
+  "height": 1532,
+  "ratio": 1.3054,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#5d5244"
+ },
+ "balsamroot": {
+  "width": 2000,
+  "height": 1503,
+  "ratio": 1.331,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#4b4031"
+ },
+ "ridge-day": {
+  "width": 2000,
+  "height": 2800,
+  "ratio": 0.7142,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#484d4d"
+ },
+ "seattle-fire": {
+  "width": 2000,
+  "height": 2339,
+  "ratio": 0.8551,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#6e3b29"
+ },
+ "lake-stone": {
+  "width": 2000,
+  "height": 2500,
+  "ratio": 0.8001,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#56433e"
+ },
+ "river-sunset": {
+  "width": 2000,
+  "height": 2470,
+  "ratio": 0.8099,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#6d5445"
+ },
+ "baker-sunset": {
+  "width": 2000,
+  "height": 1485,
+  "ratio": 1.3471,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#615262"
+ },
+ "violet-river": {
+  "width": 2000,
+  "height": 2018,
+  "ratio": 0.991,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#45364e"
+ },
+ "moon-daisies": {
+  "width": 2000,
+  "height": 2460,
+  "ratio": 0.813,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#2a3542"
+ },
+ "smith-tower": {
+  "width": 2000,
+  "height": 2998,
+  "ratio": 0.667,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#50556f"
+ },
+ "winter-camp": {
+  "width": 2000,
+  "height": 1763,
+  "ratio": 1.1346,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#3d333a"
+ },
+ "lake-milky-way": {
+  "width": 2000,
+  "height": 2997,
+  "ratio": 0.6673,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "color": "#443934"
+ }
+}
